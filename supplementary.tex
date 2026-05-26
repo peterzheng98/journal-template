@@ -1,0 +1,84 @@
+%% =====================================================================
+%%  Supplementary Information for Nature submission
+%%  Submitted as a separate PDF alongside the main manuscript.
+%% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\captionsetup{labelfont=bf,font=small,labelsep=period}
+\usepackage[numbers,super,sort&compress]{natbib}
+\bibliographystyle{naturemag}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+%% Re-label figures/tables/equations as "Supplementary"
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{\textbf{Supplementary Information for:}\\
+       \emph{A Concise and Informative Title of No More Than Fifteen Words}}
+\author{First A.\ Author, Second B.\ Author, Third C.\ Author, Senior D.\ Author}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\tableofcontents
+\clearpage
+
+\section{Supplementary Methods}
+Expanded methodological detail that would not fit in the main Methods
+section: detailed protocols, derivations, parameter tables, model
+specifications, etc.
+
+\section{Supplementary Notes}
+
+\subsection{Note 1: Title of the first note}
+Discussion that supports but does not belong in the main text.
+
+\subsection{Note 2: Title of the second note}
+Additional analyses, sensitivity checks, or alternative
+interpretations.
+
+\section{Supplementary Figures}
+
+\begin{figure}[h!]
+  \centering
+  % \includegraphics[width=0.8\linewidth]{figures/figS1.pdf}
+  \rule{0.8\linewidth}{5cm}
+  \caption{\textbf{Title of Supplementary Figure 1.}
+  Full legend with all panels described and statistics reported.}
+  \label{figS:one}
+\end{figure}
+
+\section{Supplementary Tables}
+
+\begin{table}[h!]
+  \centering
+  \caption{\textbf{Title of Supplementary Table 1.}}
+  \label{tabS:one}
+  \begin{tabular}{lcc}
+    \toprule
+    Parameter & Value & Source \\
+    \midrule
+    $\alpha$ & 0.42 & this work \\
+    $\beta$  & 1.18 & ref.~\cite{example2024b} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\bibliography{references}
+
+\end{document}

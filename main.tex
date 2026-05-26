@@ -1,0 +1,213 @@
+%% =====================================================================
+%%  Manuscript template for submission to Nature
+%%  ---------------------------------------------------------------------
+%%  Compile with:  latexmk -pdf main.tex
+%%
+%%  Nature's official LaTeX class (nature.cls) can be downloaded from
+%%  https://www.nature.com/nature/for-authors/preparing-your-submission
+%%  If you have it locally, replace the \documentclass line below with:
+%%      \documentclass{nature}
+%%  Otherwise this template uses the standard article class with
+%%  formatting that approximates Nature's requirements (double spacing,
+%%  numbered superscript references, line numbers).
+%% =====================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+%% ---------- Geometry & spacing ---------------------------------------
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\doublespacing
+\usepackage{lineno}
+\linenumbers
+
+%% ---------- Fonts & encoding -----------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{microtype}
+
+%% ---------- Math, figures, tables ------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\captionsetup{labelfont=bf,font=small,labelsep=period}
+
+%% ---------- References (Nature style: numerical, superscript) --------
+\usepackage[numbers,super,sort&compress]{natbib}
+\bibliographystyle{naturemag} % falls back to unsrtnat if not installed
+
+%% ---------- Author block (must be loaded before \author / \affil) ----
+\usepackage{authblk}
+\renewcommand\Authands{, and }
+
+%% ---------- Hyperlinks (load last) -----------------------------------
+\usepackage[colorlinks=true,allcolors=blue,breaklinks=true]{hyperref}
+
+%% ---------- Author / title metadata ----------------------------------
+\title{\textbf{A Concise and Informative Title of No More Than Fifteen Words}}
+
+\author[1]{First A.\ Author\thanks{Corresponding author: \texttt{first.author@example.edu}}}
+\author[1]{Second B.\ Author}
+\author[2]{Third C.\ Author}
+\author[1,2]{Senior D.\ Author\thanks{Lead contact: \texttt{senior.author@example.edu}}}
+\affil[1]{Department of Example, University of Example, City, Country}
+\affil[2]{Institute of Example, City, Country}
+\date{}
+
+%% =====================================================================
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+%% ---------- Summary paragraph (a.k.a. abstract) ----------------------
+%% Nature: a single unstructured paragraph of ~150-200 words, no
+%% references and no non-standard abbreviations. Should give the reader
+%% the big picture, the gap, what you did, what you found, and why it
+%% matters.
+\begin{abstract}
+\noindent
+Open with two or three sentences of broadly accessible background that
+set the stage for the work. State the specific problem or gap your
+study addresses. Describe, in one or two sentences, the approach taken.
+Summarise the principal findings, including the most informative
+quantitative result. Close with one sentence on the broader
+implications for the field and, where appropriate, for adjacent
+disciplines or applications. Keep the paragraph free of citations,
+acronyms, and methodological detail.
+\end{abstract}
+
+\vspace{1em}
+
+%% ---------- Main text ------------------------------------------------
+%% Letters: ~1,500 words of main text, up to 4 display items, up to 30
+%% references. Articles: ~3,000-5,000 words, up to 6 display items, up
+%% to 50 references. Confirm current limits in the Nature author guide.
+
+\section*{Main}
+
+Begin the main text with one or two paragraphs of context that frame
+the question for a broad scientific audience. Cite the most relevant
+prior work\cite{example2024a,example2024b}, but avoid an exhaustive
+literature review.
+
+State the central hypothesis or aim of the present study and outline
+the logic of the experimental or analytical strategy. Then guide the
+reader through the principal results in the order of the figures
+(Fig.~\ref{fig:overview}). Each results paragraph should make one
+self-contained point, anchored by a quantitative observation and an
+appropriate statistical statement (mean~$\pm$~s.d., $n$, test, $P$
+value, effect size, confidence interval).
+
+% Example figure reference
+% Figure~\ref{fig:overview} shows that ...
+% Table~\ref{tab:summary} summarises ...
+
+Continue with subsequent results paragraphs, each tied to a display
+item. Where a result depends on a control or validation, cite the
+corresponding Extended Data figure or Supplementary
+Information~\cite{example2024c}.
+
+Conclude the main text with a discussion paragraph that interprets the
+findings, situates them with respect to the prior
+literature\cite{example2024b}, acknowledges the principal limitations,
+and proposes the next steps. End with a single forward-looking sentence
+on broader significance.
+
+%% ---------- Methods --------------------------------------------------
+%% Nature requires a Methods section after the main text, with no word
+%% limit but kept as concise as possible. Reagents, code and data
+%% availability statements live here or immediately after.
+
+\section*{Methods}
+
+\subsection*{Study design}
+Describe the design, including pre-registration where applicable,
+sample-size justification, randomisation, blinding, and inclusion or
+exclusion criteria.
+
+\subsection*{Materials}
+List reagents, cell lines, organisms, or datasets with catalogue
+numbers, RRIDs, or accession identifiers.
+
+\subsection*{Experimental procedures}
+Provide sufficient detail for an independent researcher to reproduce
+the experiments. Cite established protocols rather than re-deriving
+them.
+
+\subsection*{Statistical analysis}
+State the statistical tests used, the assumptions checked, and the
+software (with version numbers). Report exact $P$ values unless
+$P<0.001$.
+
+\subsection*{Data availability}
+State where the data supporting the findings of this study can be
+found, with persistent identifiers (e.g.\ DOI, accession number).
+
+\subsection*{Code availability}
+State where any custom code is deposited (e.g.\ Zenodo, GitHub release
+with DOI).
+
+%% ---------- Back matter ----------------------------------------------
+
+\section*{Acknowledgements}
+We thank \dots\ for helpful discussions. This work was supported by
+\dots\ (grant number XXX).
+
+\section*{Author contributions}
+F.A.A.\ and S.D.A.\ conceived the study. F.A.A.\ and S.B.A.\ performed
+the experiments. T.C.A.\ contributed analytical tools. F.A.A.\ analysed
+the data. F.A.A.\ and S.D.A.\ wrote the manuscript with input from all
+authors.
+
+\section*{Competing interests}
+The authors declare no competing interests.
+
+\section*{Additional information}
+\textbf{Supplementary Information} is available for this paper.\\
+\textbf{Correspondence and requests for materials} should be addressed
+to S.D.A.
+
+%% ---------- Bibliography --------------------------------------------
+\bibliography{references}
+
+%% =====================================================================
+%%  Display items (figures and tables) follow the references in the
+%%  submitted manuscript. Each figure or table on its own page, with
+%%  its legend.
+%% =====================================================================
+\clearpage
+
+\begin{figure}[h!]
+  \centering
+  % \includegraphics[width=0.85\linewidth]{figures/fig1.pdf}
+  \rule{0.85\linewidth}{6cm} % placeholder rectangle
+  \caption{\textbf{One-sentence title that states the main finding.}
+  \textbf{a},~Brief description of panel a, with $n$ and statistical
+  test. \textbf{b},~Description of panel b. \textbf{c},~Description of
+  panel c. Data are mean~$\pm$~s.e.m.; $n=\dots$ biological replicates;
+  two-sided Student's $t$-test, $P=\dots$. Scale bar, \SI{10}{\micro
+  \metre}.}
+  \label{fig:overview}
+\end{figure}
+
+\clearpage
+
+\begin{table}[h!]
+  \centering
+  \caption{\textbf{Summary of key quantitative results.}}
+  \label{tab:summary}
+  \begin{tabular}{lccc}
+    \toprule
+    Condition & $n$ & Mean $\pm$ s.d. & $P$ \\
+    \midrule
+    Control     & 12 & $1.00 \pm 0.08$ & --       \\
+    Treatment A & 12 & $1.42 \pm 0.11$ & $0.003$  \\
+    Treatment B & 12 & $0.71 \pm 0.09$ & $0.012$  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}
